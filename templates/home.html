@@ -1,0 +1,81 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Каталог фильмов</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<!-- 🔍 ПОИСК -->
+<div class="top-search">
+    <form method="get" class="search-form">
+        <input
+            type="text"
+            name="q"
+            placeholder="Поиск фильма..."
+            value="{{ request.GET.q }}"
+        >
+        <button type="submit">🔍</button>
+    </form>
+</div>
+
+<div class="container">
+
+    <h1 class="page-title">Каталог фильмов</h1>
+
+    <!-- 🎬 СЕТКА ФИЛЬМОВ -->
+    <div class="movies-grid">
+        {% for movie in page_obj %}
+            <a href="{% url 'movie_detail' movie.slug %}" class="movie-link">
+                <div class="movie-card">
+
+                    {% if movie.image %}
+                        <img src="{{ movie.image.url }}" alt="{{ movie.title }}" class="movie-poster">
+                    {% else %}
+                        <div class="movie-poster no-image">Нет изображения</div>
+                    {% endif %}
+
+                    <div class="movie-info">
+                        <div class="movie-title">{{ movie.title }}</div>
+
+                        <div class="movie-meta">
+                            {{ movie.year }} | {{ movie.time }} | {{ movie.age }}+
+                        </div>
+
+                        <div class="movie-genres">
+                            {% for genre in movie.genres.all %}
+                                {{ genre.name }}{% if not forloop.last %}, {% endif %}
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                </div>
+            </a>
+        {% empty %}
+            <p class="no-results">Фильмы не найдены</p>
+        {% endfor %}
+    </div>
+
+    <!-- 📄 ПАГИНАЦИЯ -->
+    {% if page_obj.has_other_pages %}
+    <div class="pagination">
+        {% if page_obj.has_previous %}
+            <a href="?page={{ page_obj.previous_page_number }}&q={{ request.GET.q }}">←</a>
+        {% endif %}
+
+        <span>{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+
+        {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}&q={{ request.GET.q }}">→</a>
+        {% endif %}
+    </div>
+    {% endif %}
+
+</div>
+
+<script src="{% static 'js/style.js' %}"></script>
+</body>
+</html>

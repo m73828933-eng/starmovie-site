@@ -1,0 +1,124 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ movie.title }}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<!-- 🔝 Верхняя панель с кнопкой назад -->
+<div class="top-search">
+    <a href="/" style="color:#fff;text-decoration:none;">← Назад</a>
+</div>
+
+<!-- 📦 Основной контейнер -->
+<div class="container">
+
+    <!-- 🎬 Заголовок фильма -->
+    <h1 class="movie-title-detail">{{ movie.title }}</h1>
+
+    <!-- 🖥 Видео слева, постер справа -->
+    <div class="movie-player-layout">
+        <!-- Видео -->
+        <div class="movie-video">
+            {% if movie.film %}
+                <video class="movie-player" controls poster="{{ movie.image.url }}">
+                    <source src="{{ movie.film.url }}" type="video/mp4">
+                    Ваш браузер не поддерживает видео.
+                </video>
+            {% elif movie.trailer_url %}
+                <iframe class="movie-player"
+                        src="{{ movie.trailer_url|cut:'watch?v='|add:'embed/' }}"
+                        frameborder="0"
+                        allowfullscreen>
+                </iframe>
+            {% else %}
+                <div class="video-unavailable">
+                    Видео недоступно
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Постер -->
+        <div class="movie-poster-side">
+            {% if movie.image %}
+                <img src="{{ movie.image.url }}" alt="{{ movie.title }}">
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- ℹ Информация о фильме -->
+    <p class="movie-meta">
+        {{ movie.year }} | {{ movie.time }} | {{ movie.age }}+
+    </p>
+
+    <p class="movie-genres">
+        {% for genre in movie.genres.all %}
+            {{ genre.name }}{% if not forloop.last %}, {% endif %}
+        {% endfor %}
+    </p>
+
+    <p style="margin-top:20px;color:#ccc;">
+        {{ movie.description }}
+    </p>
+
+    <!-- 💬 Комментарии -->
+    <div class="comments-section" style="margin-top:40px;">
+        <h2 style="color:#fff;margin-bottom:20px;">Комментарии</h2>
+
+        <div class="comments-list">
+            {% if comments %}
+                {% for comment in comments %}
+                    <div class="comment-item" style="background:#1a1a1a;padding:15px;border-radius:8px;margin-bottom:15px;">
+                        <div class="comment-author" style="color:#4a9eff;font-weight:bold;margin-bottom:8px;">
+                            {{ comment.user.username }}
+                        </div>
+                        <div class="comment-text" style="color:#ccc;margin-bottom:8px;">
+                            {{ comment.text }}
+                        </div>
+                        <div class="comment-date" style="color:#777;font-size:0.85em;">
+                            {{ comment.created_at|date:"d.m.Y H:i" }}
+                        </div>
+                    </div>
+                {% endfor %}
+            {% else %}
+                <p style="color:#777;">Пока нет комментариев. Будьте первым!</p>
+            {% endif %}
+        </div>
+
+        <!-- Форма добавления комментария -->
+        {% if user.is_authenticated %}
+            <div class="comment-form" style="margin-top:30px;">
+                <h3 style="color:#fff;margin-bottom:15px;">Оставить комментарий</h3>
+                <form method="POST" action="{% url 'add_comment' movie.slug %}">
+                    {% csrf_token %}
+                    <textarea 
+                        name="text" 
+                        rows="4" 
+                        placeholder="Напишите ваш комментарий..."
+                        style="width:100%;padding:10px;background:#1a1a1a;color:#fff;border:1px solid #333;border-radius:8px;resize:vertical;"
+                        required>
+                    </textarea>
+                    <button 
+                        type="submit" 
+                        style="margin-top:10px;padding:10px 20px;background:#4a9eff;color:#fff;border:none;border-radius:8px;cursor:pointer;">
+                        Отправить
+                    </button>
+                </form>
+            </div>
+        {% else %}
+            <p style="color:#777;margin-top:30px;">
+                <a href="{% url 'login' %}" style="color:#4a9eff;">Войдите</a> или 
+                <a href="{% url 'registration' %}" style="color:#4a9eff;">зарегистрируйтесь</a>, 
+                чтобы оставить комментарий
+            </p>
+        {% endif %}
+    </div>
+
+</div>
+
+</body>
+</html>

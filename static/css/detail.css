@@ -1,0 +1,134 @@
+/* Movie Detail Page Styles */
+
+.movie-title-detail {
+    font-size: 3.5rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 40px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 4px 20px rgba(102, 126, 234, 0.3);
+    animation: fadeInDown 0.8s ease-out;
+    line-height: 1.2;
+    padding: 0 20px;
+}
+
+/* Video Player Container */
+.movie-player {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: block;
+    border-radius: 20px;
+    box-shadow: 
+        0 20px 60px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(255, 255, 255, 0.1);
+    background: #000;
+    overflow: hidden;
+    transition: all 0.4s ease;
+}
+
+.movie-player:hover {
+    box-shadow: 
+        0 30px 80px rgba(102, 126, 234, 0.4),
+        0 0 0 1px rgba(102, 126, 234, 0.3);
+    transform: translateY(-5px);
+}
+
+.movie-player:focus {
+    outline: 2px solid rgba(102, 126, 234, 0.6);
+    outline-offset: 4px;
+}
+
+/* Custom Video Controls Styling */
+.movie-player::-webkit-media-controls-panel {
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+}
+
+.movie-player::-webkit-media-controls-play-button,
+.movie-player::-webkit-media-controls-mute-button {
+    filter: brightness(1.2);
+}
+
+.movie-player::-webkit-media-controls-timeline {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+}
+
+/* Video Unavailable Message */
+.video-unavailable {
+    text-align: center;
+    font-size: 1.5rem;
+    color: #999;
+    padding: 100px 20px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    border: 2px dashed rgba(255, 255, 255, 0.1);
+    max-width: 800px;
+    margin: 0 auto;
+    backdrop-filter: blur(10px);
+    animation: fadeIn 0.6s ease-out;
+}
+
+.video-unavailable::before {
+    content: '🎬';
+    display: block;
+    font-size: 4rem;
+    margin-bottom: 20px;
+    opacity: 0.5;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .movie-title-detail {
+        font-size: 2.5rem;
+        margin-bottom: 30px;
+    }
+    
+    .movie-player {
+        border-radius: 12px;
+    }
+    
+    .video-unavailable {
+        font-size: 1.2rem;
+        padding: 60px 20px;
+    }
+    
+    .video-unavailable::before {
+        font-size: 3rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .movie-title-detail {
+        font-size: 2rem;
+        margin-bottom: 20px;
+    }
+    
+    .movie-player {
+        border-radius: 8px;
+    }
+}
+
+/* Animation */
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
